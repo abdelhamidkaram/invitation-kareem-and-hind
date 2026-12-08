@@ -132,7 +132,7 @@ body {
 .button:hover,
 .button:focus,
 .button:active {
-  transform: translate(-50%, -50%) scale(1.05);
+  transform: scale(1.05);
   box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
 }
 
@@ -432,11 +432,11 @@ body {
   font-size: 2rem;
   color: rgb(9, 9, 9);
   cursor: pointer;
-  animation: bounce 2s infinite;
+  animation: bounceArrow 2s infinite;
   z-index: 999;
 }
 
-@keyframes bounce {
+@keyframes bounceArrow {
   0%, 100% {
     transform: translateX(-50%) translateY(0);
   }

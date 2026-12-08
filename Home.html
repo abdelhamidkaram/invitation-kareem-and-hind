@@ -12,20 +12,20 @@
   <div id="countdown" class="countdown"></div>
 
   <div class="card">
-    <img src="/Invitiation/IMG-20250502-WA0087.jpg" alt="Wedding Invitation" class="image" />
+    <img src="Invitiation/IMG-20250502-WA0087.jpg" alt="Wedding Invitation" class="image" />
     <br><br><br>
     <div class="image-container">
-      <img src="/Invitiation/IMG-20250502-WA0082.jpg" class="image-second" />
+      <img src="Invitiation/IMG-20250502-WA0082.jpg" class="image-second" />
       <a href="https://maps.app.goo.gl/L8AocHT2PZVqkEgD8" class="map-button">
-        <img src="/Invitiation/IMG-20250502-WA0109.jpg" alt="Location Map" />
+        <img src="Invitiation/IMG-20250502-WA0109.jpg" alt="Location Map" />
       </a>
     </div>
     <br><br><br>
-    <img src="/Invitiation/IMG-20250502-WA0078.jpg" alt="Name" class="image-second" />
+    <img src="Invitiation/IMG-20250502-WA0078.jpg" alt="Name" class="image-second" />
   </div>
 
   <audio id="myAudio" autoplay>
-    <source src="/Invitiation/hhhxc6_7497396074999516423.mp3" type="audio/mpeg" />
+    <source src="Invitiation/hhhxc6_7497396074999516423.mp3" type="audio/mpeg" />
     متصفحك لا يدعم تشغيل الصوت.
   </audio>
 
@@ -96,18 +96,19 @@
 
   <!-- سكربت زر التحكم بالصوت -->
   <script>
-    
     const soundButton = document.getElementById('soundButton');
-     audio.play();
-    soundButton.addEventListener('click', () => {
-      if (audio.paused) {
-        audio.play();
-        soundButton.innerHTML = '<i class="fas fa-volume-up"></i>';
-      } else {
-        audio.pause();
-        soundButton.innerHTML = '<i class="fas fa-volume-mute"></i>';
-      }
-    });
+    audio.play().catch(() => {});
+    if (soundButton) {
+      soundButton.addEventListener('click', () => {
+        if (audio.paused) {
+          audio.play().catch(err => console.error('Audio Play Error:', err));
+          soundButton.innerHTML = '<i class="fas fa-volume-up"></i>';
+        } else {
+          audio.pause();
+          soundButton.innerHTML = '<i class="fas fa-volume-mute"></i>';
+        }
+      });
+    }
   </script>
 </body>
 </html>
